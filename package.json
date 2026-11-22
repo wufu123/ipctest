@@ -1,0 +1,14 @@
+{
+  "name": "edu-remote-desktop",
+  "version": "1.0.0",
+  "description": "一个用于学习远程桌面开发原理的教学工具（屏幕采集 → 编码 → 网络传输 → 解码渲染 → 输入回传）",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "ws": "^8.18.0"
+  }
+}

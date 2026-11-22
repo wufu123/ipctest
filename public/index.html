@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>远程桌面教学工具</title>
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>远程桌面教学工具</h1>
+    <p class="subtitle">一个用于<strong>学习远程桌面开发原理</strong>的最小可运行实现：画面采集 → 编码 → 网络传输 → 解码渲染 → 输入回传。</p>
+
+    <div class="card">
+      <h2>① 创建 / 进入教室</h2>
+      <div class="row">
+        <label class="muted">教室号：</label>
+        <input type="text" id="room" placeholder="例如 1024" style="width:160px" />
+        <button class="secondary" onclick="randomRoom()">随机生成</button>
+      </div>
+      <p class="muted" style="margin-top:10px">老师和学生填入<strong>相同的教室号</strong>即可进入同一间教室。</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>👨‍🏫 老师（主控端）</h2>
+        <p class="muted">共享你的「虚拟桌面」，学生可观看并申请远程控制你的桌面。</p>
+        <div class="row">
+          <input type="text" id="hostName" placeholder="你的称呼" value="老师" style="width:140px" />
+          <button onclick="go('host')">进入主控端</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>🧑‍🎓 学生（查看端）</h2>
+        <p class="muted">观看老师桌面，申请控制后可用自己的鼠标键盘远程操作。</p>
+        <div class="row">
+          <input type="text" id="viewerName" placeholder="你的称呼" value="学生" style="width:140px" />
+          <button onclick="go('viewer')">进入查看端</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>💡 如何体验</h2>
+      <ol class="muted" style="line-height:1.8">
+        <li>开两个浏览器窗口（或两个标签页），分别作为「老师」和「学生」进入同一教室号。</li>
+        <li>老师页会出现一个可交互的<strong>虚拟桌面</strong>：拖动窗口标题栏可移动窗口，空白处按住可涂鸦，点窗口后可打字。</li>
+        <li>学生页会实时看到老师桌面；点击「申请控制」→ 老师在右侧列表点「允许」→ 学生即可用鼠标/键盘远程操作。</li>
+        <li>打开浏览器开发者工具的 Network → WS，可观察每一帧画面分片和输入事件的流动。</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>📚 想了解原理？</h2>
+      <p class="muted">阅读 <a href="/LEARNING.md" target="_blank">LEARNING.md</a>：从 RDP/VNC 的发展，到帧缓冲、差分编码、输入管线，逐行讲解本项目的实现。</p>
+    </div>
+  </div>
+
+  <script>
+    function randomRoom() {
+      document.getElementById('room').value = Math.floor(1000 + Math.random() * 9000);
+    }
+    function go(role) {
+      const room = document.getElementById('room').value.trim();
+      if (!room) { alert('请先填写教室号'); return; }
+      const name = document.getElementById(role + 'Name').value.trim() || role;
+      const url = `/${role}.html?room=${encodeURIComponent(room)}&name=${encodeURIComponent(name)}`;
+      window.open(url, '_blank');
+    }
+    if (!document.getElementById('room').value) randomRoom();
+  </script>
+</body>
+</html>
