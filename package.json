@@ -1,0 +1,21 @@
+{
+  "name": "aero-ludo-3d",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "3D 多人联机飞行棋 · 空中战场",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "start": "node server/index.js",
+    "online": "npm run build && node server/index.js"
+  },
+  "dependencies": {
+    "three": "^0.188.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.11"
+  }
+}

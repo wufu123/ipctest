@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#080f18" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>空中战场 · 3D 联机飞行棋</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b131b'/%3E%3Cpath d='M16 6l3 8 8 2-8 2-3 8-3-8-8-2 8-2z' fill='%23ffc55a'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <div class="vignette"></div>
+
+  <div id="hud" class="hud hidden">
+    <div class="topbar">
+      <div class="brand-mini"><i class="brand-dot"></i><span>空中战场</span></div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btn-rules">规则</button>
+        <button class="icon-btn" id="btn-exit">退出</button>
+      </div>
+    </div>
+
+    <div id="seats" class="seats"></div>
+    <div id="statusbar" class="statusbar"><span id="status-text">等待起飞</span></div>
+
+    <div id="viewbar" class="viewbar">
+      <button class="view-btn active" data-view="follow">跟随</button>
+      <button class="view-btn" data-view="piece">棋子</button>
+      <button class="view-btn" data-view="map">全景</button>
+    </div>
+
+    <div id="piecebar" class="piecebar"></div>
+
+    <div class="bottom">
+      <div id="turnhint" class="turnhint">准备起飞</div>
+      <div class="dice-row">
+        <div class="dice-stage"><div class="die" id="die"></div></div>
+        <button id="btn-roll" class="roll-btn">投 掷</button>
+      </div>
+    </div>
+
+    <div id="roompill" class="roompill"></div>
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <!-- 开始界面 -->
+  <div id="screen-start" class="screen">
+    <div class="panel">
+      <div class="title-wrap">
+        <h1>空中战场</h1>
+        <p class="subtitle">3D 多人联机 · 飞行棋</p>
+      </div>
+      <label class="field">
+        <span>你的代号</span>
+        <input id="inp-name" maxlength="8" placeholder="指挥官" autocomplete="off" />
+      </label>
+      <button class="primary" id="btn-create">创建房间</button>
+      <div class="join-row">
+        <input id="inp-code" inputmode="numeric" maxlength="4" placeholder="房间号" />
+        <button class="ghost" id="btn-join">加入</button>
+      </div>
+      <button class="ghost wide" id="btn-local">本地四人 · 同屏轮流</button>
+      <p class="hint" id="start-hint">联机支持 2~4 人，手机 / 平板横竖屏均可</p>
+      <button class="link" id="btn-rules-start">玩法规则</button>
+    </div>
+  </div>
+
+  <!-- 房间大厅 -->
+  <div id="screen-lobby" class="screen hidden">
+    <div class="panel">
+      <div class="room-code">房间号 <b id="lobby-code">----</b></div>
+      <div id="lobby-players" class="lobby-players"></div>
+      <button class="primary" id="btn-start">开始对局</button>
+      <button class="ghost wide" id="btn-leave">离开房间</button>
+      <p class="hint" id="lobby-hint">至少 2 名玩家，空位由系统托管</p>
+      <button class="link" id="btn-copy">复制邀请码</button>
+    </div>
+  </div>
+
+  <!-- 规则 -->
+  <div id="overlay-rules" class="overlay hidden">
+    <div class="sheet">
+      <h2>战场规则</h2>
+      <ul class="rules">
+        <li><b>起飞</b>：掷出 6 点可让一架飞机从机场起飞，并可再掷一次。</li>
+        <li><b>推进</b>：每回合移动一架棋子，点数即步数。</li>
+        <li><b>跳跃</b>：停在与自己同色的跳跃格，可再前进 4 格。</li>
+        <li><b>航线</b>：停在自己颜色的航线格，沿虚线航线飞跃 12 格。</li>
+        <li><b>击落</b>：落在敌方棋子所在格，敌机被击落回机场。</li>
+        <li><b>归航</b>：绕行一圈后进入斜向归航跑道，需点数正好抵达指挥中心。</li>
+        <li><b>胜利</b>：四架战机全部抵达指挥中心即获胜。</li>
+      </ul>
+      <button class="primary" id="btn-rules-close">明白</button>
+    </div>
+  </div>
+
+  <!-- 结算 -->
+  <div id="overlay-result" class="overlay hidden">
+    <div class="sheet result">
+      <h2 id="result-title">胜利</h2>
+      <div id="result-body" class="result-body"></div>
+      <button class="primary" id="btn-again">返回大厅</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
